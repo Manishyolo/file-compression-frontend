@@ -1,9 +1,9 @@
 import React from "react";
 import { Routes, Route } from "react-router";
 import App from "./App";
-import CompressionPage from "./Pages/CompressionPage";
-import CustomCompressionPage from "./Pages/CustomCompressionPage";
-import Home from "./Pages/Home";
+import CompressionPage from "../Pages/CompressionPage";
+import CustomCompressionPage from "../Pages/CustomCompressionPage";
+import Home from "../Pages/Home";
 
 const Router = () => {
   return (
