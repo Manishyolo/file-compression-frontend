@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useState } from "react";
 
 const CustomCompressionPage = () => {
+
   const [downloadUrl, setdownloadUrl] = useState(null);
   const [ImageConfig,setImageConfig] = useState(null);
   const [VideoConfig,setVideoConfig] = useState(null);
