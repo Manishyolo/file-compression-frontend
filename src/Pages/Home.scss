@@ -1,0 +1,396 @@
+@use "../styles/Colors" as *;
+@use "../styles/fonts" as *;
+
+.home-page {
+  min-height: calc(100vh - 5rem);
+  min-height: calc(100svh - 5rem);
+  display: flex;
+  flex-direction: column;
+  color: $Primary-Headlines;
+}
+
+.home-main {
+  width: min(100%, 75rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3rem) 2rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2.5rem, 5vw, 3rem);
+}
+
+// The two-tone headline and quiet metadata carry the editorial look of the reference.
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+
+  &__title {
+    max-width: 46.25rem;
+    display: flex;
+    flex-direction: column;
+    font-family: $font-Headline;
+    font-size: clamp(2rem, 4vw, 2.875rem);
+    font-weight: 600;
+    line-height: 1.13;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  &__title-primary {
+    color: $Primary-Headlines;
+  }
+
+  &__title-muted {
+    color: $Split-Headline;
+  }
+
+  &__details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: $Primary-CTA;
+    font-family: $font-Navigation;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: #ff755c;
+    }
+
+    &:focus-visible {
+      outline: 0.0625rem solid $Primary-CTA;
+      outline-offset: 0.25rem;
+    }
+  }
+
+  &__arrow {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  &__status {
+    color: #a1a6b0;
+    font-family: $font-Specs-Formats;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+}
+
+// A fine rule frames the category controls and the continuous card grid.
+.tool-section {
+  width: 100%;
+  padding: clamp(2rem, 4vw, 2.5rem) 0;
+  border-top: 0.0625rem solid rgba(255, 255, 255, 0.16);
+  border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.16);
+}
+
+.tool-panel {
+  padding: clamp(1.25rem, 2.2vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border: 0.0625rem solid $Border-Color;
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__title {
+    color: $Primary-CTA;
+    font-family: $font-Navigation;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+  }
+
+  &__hint {
+    color: #a1a6b0;
+    font-family: $font-Specs-Formats;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+}
+
+.tool-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+
+  &__button {
+    min-height: 1.75rem;
+    padding: 0.25rem 0.75rem;
+    border: 0.0625rem solid rgba(255, 255, 255, 0.16);
+    background: transparent;
+    color: #a1a6b0;
+    cursor: pointer;
+    font-family: $font-Navigation;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease,
+      background-color 0.15s ease;
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.42);
+      color: $Primary-Headlines;
+    }
+
+    &:focus-visible {
+      outline: 0.0625rem solid $Primary-CTA;
+      outline-offset: 0.125rem;
+    }
+
+    &--active {
+      border-color: $Primary-Headlines;
+      background: $Primary-Headlines;
+      color: $background-color;
+    }
+  }
+}
+
+.tool-grid {
+  // Matching top/left grid rules keep the borders between cards consistent.
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  border-top: 0.0625rem solid rgba(255, 255, 255, 0.16);
+  border-left: 0.0625rem solid rgba(255, 255, 255, 0.16);
+}
+
+.tool-card {
+  min-height: 15.625rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-right: 0.0625rem solid rgba(255, 255, 255, 0.16);
+  border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.16);
+  background-color: $background-color;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: $Cards-Hover-fill;
+
+    .tool-card__icon {
+      color: $Primary-CTA;
+    }
+
+    .tool-card__open {
+      color: #ff755c;
+    }
+  }
+
+  &:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 0.0625rem solid $Primary-CTA;
+    outline-offset: -0.0625rem;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  &__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: 0 0 auto;
+    color: $Primary-Headlines;
+    transition: color 0.15s ease;
+  }
+
+  &__formats,
+  &__savings {
+    color: #a1a6b0;
+    font-family: $font-Specs-Formats;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  &__title {
+    margin-top: 0.25rem;
+    color: $Primary-Headlines;
+    font-family: $font-Headline;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  &__description {
+    color: #a1a6b0;
+    font-family: $font-Navigation;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  &__footer {
+    padding-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  &__open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: $Primary-CTA;
+    font-family: $font-Navigation;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    transition: color 0.15s ease;
+
+    .hero__arrow {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+  }
+}
+
+.home-footer {
+  width: 100%;
+
+  &__content {
+    width: min(100%, 75rem);
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__brand,
+  &__links {
+    color: #a1a6b0;
+    font-family: $font-Navigation;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: $Primary-Headlines;
+      }
+
+      &:focus-visible {
+        outline: 0.0625rem solid $Primary-Headlines;
+        outline-offset: 0.25rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 63.9375rem) {
+  .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  .home-main {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .tool-panel__toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home-footer__content {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+}
+
+@media (max-width: 39.9375rem) {
+  .home-page {
+    min-height: calc(100vh - 4.5rem);
+    min-height: calc(100svh - 4.5rem);
+  }
+
+  .home-main {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+
+  .tool-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tool-card {
+    min-height: 14rem;
+    padding: 1.25rem;
+  }
+
+  .home-footer__content {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .home-footer__links {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+}

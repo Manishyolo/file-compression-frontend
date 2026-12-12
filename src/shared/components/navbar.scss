@@ -1,8 +1,165 @@
-@use "./"
-.navbar{
-    width: 100%;
-    height: 2vw;
-    position: fixed;
-    top: 0;
-    background-color: transparent;
+
+@use "../../styles/Colors" as *;
+@use "../../styles/fonts" as *;
+
+.navbar {
+  width: 100%;
+  background-color: $background-color;
+
+  &__content {
+    width: min(100%, 75rem);
+    min-height: 5rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: $Primary-Headlines;
+    font-family: $font-Headline;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:focus-visible {
+      outline: 0.0625rem solid $Primary-Headlines;
+      outline-offset: 0.25rem;
+    }
+  }
+
+  &__brand-icon {
+    font-family: $font-Navigation;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  &__navigation,
+  &__actions {
+    display: flex;
+    align-items: center;
+  }
+
+  &__navigation {
+    gap: 2rem;
+
+    a {
+      color: #d4d4dd;
+      font-family: $font-Navigation;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: $Primary-Headlines;
+      }
+
+      &:focus-visible {
+        outline: 0.0625rem solid $Primary-Headlines;
+        outline-offset: 0.25rem;
+      }
+    }
+  }
+
+  &__actions {
+    gap: 1.5rem;
+  }
+
+  &__sign-in {
+    min-height: 2rem;
+    padding: 0.4375rem 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.0625rem solid rgba(255, 255, 255, 0.42);
+    color: $Primary-Headlines;
+    font-family: $font-Navigation;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $Primary-Headlines;
+    }
+
+    &:focus-visible {
+      outline: 0.0625rem solid $Primary-Headlines;
+      outline-offset: 0.1875rem;
+    }
+  }
+
+  &__compress {
+    color: $Primary-Headlines;
+    font-family: $font-Navigation;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $Primary-CTA;
+    }
+
+    &:focus-visible {
+      outline: 0.0625rem solid $Primary-CTA;
+      outline-offset: 0.25rem;
+    }
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  .navbar {
+    &__content {
+      padding: 0 1.25rem;
+    }
+
+    &__navigation {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 30rem) {
+  .navbar {
+    &__content {
+      min-height: 4.5rem;
+      padding: 0 1rem;
+      gap: 0.75rem;
+    }
+
+    &__brand {
+      font-size: 0.9375rem;
+    }
+
+    &__actions {
+      gap: 0.75rem;
+    }
+
+    &__sign-in {
+      display: none;
+    }
+
+    &__compress {
+      font-size: 0.625rem;
+      letter-spacing: 0.08em;
+    }
+  }
 }
