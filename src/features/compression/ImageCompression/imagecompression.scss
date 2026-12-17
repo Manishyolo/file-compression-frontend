@@ -1,0 +1,62 @@
+@use "../../../styles/fonts" as *;
+@use "../../../styles/Colors" as *;
+
+.container{
+    width: 100%;
+    height: 100vh;
+
+    padding: 0 5.5vw;
+    padding-top: 2.5vw;
+    display: flex;
+    flex-direction: column;
+    gap: 2vw;
+
+   .Navigation-btn{
+      display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: $Primary-CTA;
+    font-family: $font-Navigation;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s ease;
+    letter-spacing: 0.1vw;
+   }
+   
+   .hero_title{
+     
+    font-size: 2.8rem;
+    font-weight: 590;
+    display: flex;
+    gap: 0.2vw;
+ 
+     .title-one{
+        font-family: $font-Headline;
+        color: $Primary-Headlines;
+     }
+     
+     .title-two{
+        font-family: $font-Headline;
+   
+         color: $Split-Headline;
+     }
+   }
+   .seprate_line{
+    width: 100%;
+    height: .1rem;
+    background-color: #8e939e41;
+    display: block;
+   }
+   .dropzone-container{
+    width: 100%;
+    height: 50vh;
+    border: 1px solid white;
+
+    .file-selector{
+        width: 20vw;
+        height: 20vh;
+         border: 1px dotted white
+    }
+   }
+}
