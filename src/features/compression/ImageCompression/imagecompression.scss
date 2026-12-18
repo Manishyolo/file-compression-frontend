@@ -50,13 +50,52 @@
    }
    .dropzone-container{
     width: 100%;
-    height: 50vh;
-    border: 1px solid white;
+    min-height: 10vh;
+    border: 1px solid $Border-Color;
+    padding: 2vw 2vw;
 
-    .file-selector{
-        width: 20vw;
-        height: 20vh;
-         border: 1px dotted white
+    .upload-btn{
+        width: 100%;
+        height: 45vh;
+        cursor: pointer;
+         border: .122vw dashed $Split-Headline;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         background-color: $Cards-Hover-fill;
+         display: flex;
+         flex-direction: column;
+         gap: .5vw;
+
+         .file-upload-icon{
+            padding: .6vw .7vw;
+            border: 1px solid #8e939e5b;
+            color: $Primary-CTA;
+         }
+         h2{
+            font-family: $font-Headline;
+            color: $Primary-Headlines;
+            font-size: 1.6vw;
+            font-weight: 590;
+         }
+         p{
+
+            font-family: $font-Specs-Formats;
+            color:$Split-Headline ;
+            font-size: 1vw;
+         }
+         .file-select-btn{
+            padding: .5vw 1vw;
+            border: 1px solid $Split-Headline;
+            color:$Primary-Headlines;
+            font-size: .855vw;
+            font-family: $font-Specs-Formats;
+             display: flex;
+             align-items: center;    
+             gap: .5vw; 
+             margin-top: .5vw;       
+         }
+
     }
    }
 }
