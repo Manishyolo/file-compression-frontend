@@ -44,7 +44,7 @@
    }
    .seprate_line{
     width: 100%;
-    height: .1rem;
+    height: 1px;
     background-color: #8e939e41;
     display: block;
    }
@@ -97,5 +97,67 @@
          }
 
     }
+       .controllers{
+         width: 100%;
+         min-height: 20vh;
+         display:flex;
+         flex-direction: column;
+         gap: 1.2vw;
+      
+
+
+         .controller-top{
+            width: 100%;
+            height: 5vh;
+            display: flex;
+            justify-content: space-between;
+
+
+            .File{
+            
+               display: block;
+               padding: .1vw .8vw;
+               border: .1vw solid #8e939e41;
+                font-family: $font-Specs-Formats;
+            color:$Primary-Headlines;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: .9vw;
+               background-color: $Cards-Hover-fill;
+            }
+            .back-to-dropbox{
+                font-family: $font-Navigation;
+                    color:$Primary-Headlines;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: .5vw;
+                     font-size: .8vw;  
+                     letter-spacing: .1vw;
+                     font-weight: 200;
+            }
+         }
+         .compression-headline{
+            display: flex;
+            justify-content: space-between;
+
+            h3{
+                color:$Primary-Headlines;
+                font-family: $font-Navigation;
+                font-size: .85vw;
+                letter-spacing: .1vw;
+                font-weight: 200;
+            }
+            p{
+               font-family: $font-Specs-Formats;
+                color:$Primary-Headlines;
+                font-size: .95vw;
+                font-weight: 350;
+            }
+         }
+       }
+
    }
 }

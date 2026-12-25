@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import "./imagecompression.scss";
 import { Link } from "react-router";
+
 
 const ArrowBackwardIcon = () => (
   <svg
@@ -32,6 +33,23 @@ const ArrowForwardIcon = () => (
 );
 
 const ImageCompression = () => {
+
+const [File,setFile] = useState(null);
+
+
+const handleFileupload = (e)=>{
+        e.preventDefault();
+        console.log(e.target.files[0])
+        const file = e.target.files[0]
+        setFile(file)
+}
+
+
+
+
+
+
+
   return (
     <div className="container">
       <Link className="Navigation-btn" to={"/"}>
@@ -44,7 +62,9 @@ const ImageCompression = () => {
       </h1>
       <span className="seprate_line"></span>
       <div className="dropzone-container">
-        <label className="upload-btn" htmlFor="file-upload">
+         {
+          File == null ? (   <div className="file-area">
+         <label className="upload-btn" htmlFor="file-upload">
           <span className="file-upload-icon">
             
             <svg
@@ -67,7 +87,26 @@ const ImageCompression = () => {
           <p>PNG · JPG · WEBP · AVIF · 100% browser-local</p>
           <span className="file-select-btn">SELECT FILES <ArrowForwardIcon/></span>
         </label>
-        <input id="file-upload" hidden type="file" />
+        <input onChange={handleFileupload} id="file-upload" hidden type="file" />
+        </div>) : (<div className="controllers">
+                 <div className="controller-top">
+                   <span className="File">
+                    File
+                   </span>
+                   <span className="back-to-dropbox">
+                      <ArrowBackwardIcon/> CHANGE FILES
+                   </span>
+                 </div>
+                 <span className="seprate_line"></span>
+                 <div className="compression-headline">
+                    <h3>COMPRESSION LEVEL</h3>
+                     <p>High . Strong size reduction</p>
+                 </div>
+
+        </div>)
+         }
+     
+        
       </div>
       <span className="seprate_line"></span>
     </div>
