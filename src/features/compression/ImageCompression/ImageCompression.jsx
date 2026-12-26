@@ -1,11 +1,43 @@
-import React, { useState } from "react";
-import "./imagecompression.scss";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
+import "./imagecompression.scss";
 
+const compressionLevels = [
+  {
+    value: "Low",
+    label: "Low",
+    description: "Minimal compression, maximum detail",
+  },
+  {
+    value: "Medium",
+    label: "Medium",
+    description: "Balanced size and clarity",
+  },
+  {
+    value: "High",
+    label: "High",
+    description: "Strong size reduction",
+  },
+  {
+    value: "VeryHigh",
+    label: "Very High",
+    description: "Aggressive optimization",
+  },
+  {
+    value: "Ultra",
+    label: "Ultra",
+    description: "Near-minimum file size",
+  },
+  {
+    value: "Psycho",
+    label: "Psycho",
+    description: "Maximum shrink",
+  },
+];
 
 const ArrowBackwardIcon = () => (
   <svg
-    className="hero__arrow"
+    className="image-compression__arrow"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -17,9 +49,10 @@ const ArrowBackwardIcon = () => (
     <path d="M20 12H5m6 6-6-6 6-6" />
   </svg>
 );
+
 const ArrowForwardIcon = () => (
   <svg
-    className="hero__arrow"
+    className="image-compression__arrow"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -32,84 +65,183 @@ const ArrowForwardIcon = () => (
   </svg>
 );
 
+const formatFileSize = (bytes) => {
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toFixed(0)} KB`;
+  }
+
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+};
+
 const ImageCompression = () => {
+  const [files, setFiles] = useState([]);
+  const [selectedLevel, setSelectedLevel] = useState(compressionLevels[1].value);
+  const [fileError, setFileError] = useState("");
+  const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = useRef(null);
 
-const [File,setFile] = useState(null);
+  const addFiles = (fileList) => {
+    const selectedFiles = Array.from(fileList ?? []);
+    const imageFiles = selectedFiles.filter((file) =>
+      file.type.startsWith("image/"),
+    );
 
+    setFileError(
+      imageFiles.length === selectedFiles.length
+        ? ""
+        : "Only image files can be added.",
+    );
 
-const handleFileupload = (e)=>{
-        e.preventDefault();
-        console.log(e.target.files[0])
-        const file = e.target.files[0]
-        setFile(file)
-}
+    if (imageFiles.length > 0) {
+      setFiles(imageFiles);
+    } else if (selectedFiles.length > 0) {
+      setFiles([]);
+    }
+  };
 
+  const resetSelection = () => {
+    setFiles([]);
+    setFileError("");
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
 
-
-
-
-
+  const totalSize = files.reduce((total, file) => total + file.size, 0);
 
   return (
-    <div className="container">
-      <Link className="Navigation-btn" to={"/"}>
-        {" "}
-        <ArrowBackwardIcon /> ALL COMPRESSION TOOLS
+    <main className="image-compression">
+      <Link className="image-compression__back-link" to="/">
+        <ArrowBackwardIcon />
+        <span>ALL COMPRESSION TOOLS</span>
       </Link>
-      <h1 className="hero_title">
-        <span className="title-one">Image Compressor.</span>
-        <span className="title-two">Drop files, pick a level, download.</span>
-      </h1>
-      <span className="seprate_line"></span>
-      <div className="dropzone-container">
-         {
-          File == null ? (   <div className="file-area">
-         <label className="upload-btn" htmlFor="file-upload">
-          <span className="file-upload-icon">
-            
-            <svg
-              className="tool-card__icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#E85D44"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 3h9l5 5v13H5z" />
-              <path d="M14 3v5h5" />
-              <path d="M12 18v-7" />
-              <path d="m9 14 3-3 3 3" />
-            </svg>
-          </span>
-          <h2>Drop images here or click to browse</h2>
-          <p>PNG · JPG · WEBP · AVIF · 100% browser-local</p>
-          <span className="file-select-btn">SELECT FILES <ArrowForwardIcon/></span>
-        </label>
-        <input onChange={handleFileupload} id="file-upload" hidden type="file" />
-        </div>) : (<div className="controllers">
-                 <div className="controller-top">
-                   <span className="File">
-                    File
-                   </span>
-                   <span className="back-to-dropbox">
-                      <ArrowBackwardIcon/> CHANGE FILES
-                   </span>
-                 </div>
-                 <span className="seprate_line"></span>
-                 <div className="compression-headline">
-                    <h3>COMPRESSION LEVEL</h3>
-                     <p>High . Strong size reduction</p>
-                 </div>
 
-        </div>)
-         }
-     
-        
-      </div>
-      <span className="seprate_line"></span>
-    </div>
+      <h1 className="image-compression__title">
+        <span>Image Compressor.</span>
+        <span>Drop files, pick a level, download.</span>
+      </h1>
+
+      <section className="image-compression__workspace" aria-label="Image compression">
+        <div className="image-compression__panel">
+          {files.length === 0 ? (
+            <div className="image-compression__dropzone-wrap">
+              <input
+                ref={fileInputRef}
+                className="image-compression__file-input"
+                id="image-compression-upload"
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={(event) => addFiles(event.target.files)}
+              />
+              <label
+                className={`image-compression__dropzone${
+                  isDragging ? " image-compression__dropzone--dragging" : ""
+                }`}
+                htmlFor="image-compression-upload"
+                onDragOver={(event) => {
+                  event.preventDefault();
+                  setIsDragging(true);
+                }}
+                onDragLeave={() => setIsDragging(false)}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  setIsDragging(false);
+                  addFiles(event.dataTransfer.files);
+                }}
+              >
+                <span className="image-compression__upload-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M5 3h9l5 5v13H5z" />
+                    <path d="M14 3v5h5m-7 10v-7m-3 3 3-3 3 3" />
+                  </svg>
+                </span>
+                <span className="image-compression__dropzone-title">
+                  Drop images here or click to browse
+                </span>
+                <span className="image-compression__dropzone-formats">
+                  PNG · JPG · WEBP · AVIF · 100% browser-local
+                </span>
+                <span className="image-compression__select-files">
+                  SELECT FILES <ArrowForwardIcon />
+                </span>
+              </label>
+              {fileError && (
+                <p className="image-compression__error" role="alert">
+                  {fileError}
+                </p>
+              )}
+            </div>
+          ) : (
+            <div className="image-compression__controls">
+              <div className="image-compression__file-summary">
+                <div className="image-compression__file-list" aria-live="polite">
+                  <span className="image-compression__file-count">
+                    {files.length} {files.length === 1 ? "image" : "images"} selected
+                  </span>
+                  {files.map((file, index) => (
+                    <span className="image-compression__file-chip" key={`${file.name}-${index}`}>
+                      {file.name}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  className="image-compression__change-files"
+                  type="button"
+                  onClick={resetSelection}
+                >
+                  <ArrowBackwardIcon />
+                  CHANGE FILES
+                </button>
+              </div>
+
+              <div className="image-compression__level-heading">
+                <h2>COMPRESSION LEVEL</h2>
+                <p>
+                  {compressionLevels.find(
+                    (level) => level.value === selectedLevel,
+                  )?.description ?? "Choose a compression level"}
+                </p>
+              </div>
+
+              <div
+                className="image-compression__levels-grid"
+                role="group"
+                aria-label="Compression level"
+              >
+                {compressionLevels.map((level) => (
+                  <button
+                    className={`image-compression__level${
+                      selectedLevel === level.value
+                        ? " image-compression__level--selected"
+                        : ""
+                    }`}
+                    key={level.value}
+                    type="button"
+                    aria-pressed={selectedLevel === level.value}
+                    onClick={() => setSelectedLevel(level.value)}
+                  >
+                    {level.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="image-compression__batch-summary">
+                <span>
+                  {files.length} {files.length === 1 ? "file" : "files"} ·{" "}
+                  {formatFileSize(totalSize)}
+                </span>
+                {fileError && (
+                  <p className="image-compression__error" role="alert">
+                    {fileError}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </main>
   );
 };
 

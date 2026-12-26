@@ -1,163 +1,337 @@
 @use "../../../styles/fonts" as *;
 @use "../../../styles/Colors" as *;
 
-.container{
-    width: 100%;
-    height: 100vh;
+.image-compression {
+  width: 100%;
+  min-height: calc(100vh - 5rem);
+  padding: 2.5rem 5.5vw 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  color: $Primary-Headlines;
 
-    padding: 0 5.5vw;
-    padding-top: 2.5vw;
-    display: flex;
-    flex-direction: column;
-    gap: 2vw;
+  &__arrow {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
+  }
 
-   .Navigation-btn{
-      display: inline-flex;
+  &__back-link {
+    width: fit-content;
+    display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     color: $Primary-CTA;
     font-family: $font-Navigation;
     font-size: 0.7rem;
     font-weight: 500;
+    letter-spacing: 0.1em;
     text-decoration: none;
     transition: color 0.15s ease;
-    letter-spacing: 0.1vw;
-   }
-   
-   .hero_title{
-     
-    font-size: 2.8rem;
-    font-weight: 590;
-    display: flex;
-    gap: 0.2vw;
- 
-     .title-one{
-        font-family: $font-Headline;
-        color: $Primary-Headlines;
-     }
-     
-     .title-two{
-        font-family: $font-Headline;
-   
-         color: $Split-Headline;
-     }
-   }
-   .seprate_line{
-    width: 100%;
-    height: 1px;
-    background-color: #8e939e41;
-    display: block;
-   }
-   .dropzone-container{
-    width: 100%;
-    min-height: 10vh;
-    border: 1px solid $Border-Color;
-    padding: 2vw 2vw;
 
-    .upload-btn{
-        width: 100%;
-        height: 45vh;
-        cursor: pointer;
-         border: .122vw dashed $Split-Headline;
-         display: flex;
-         align-items: center;
-         justify-content: center;
-         background-color: $Cards-Hover-fill;
-         display: flex;
-         flex-direction: column;
-         gap: .5vw;
-
-         .file-upload-icon{
-            padding: .6vw .7vw;
-            border: 1px solid #8e939e5b;
-            color: $Primary-CTA;
-         }
-         h2{
-            font-family: $font-Headline;
-            color: $Primary-Headlines;
-            font-size: 1.6vw;
-            font-weight: 590;
-         }
-         p{
-
-            font-family: $font-Specs-Formats;
-            color:$Split-Headline ;
-            font-size: 1vw;
-         }
-         .file-select-btn{
-            padding: .5vw 1vw;
-            border: 1px solid $Split-Headline;
-            color:$Primary-Headlines;
-            font-size: .855vw;
-            font-family: $font-Specs-Formats;
-             display: flex;
-             align-items: center;    
-             gap: .5vw; 
-             margin-top: .5vw;       
-         }
-
+    &:hover {
+      color: #ff755c;
     }
-       .controllers{
-         width: 100%;
-         min-height: 20vh;
-         display:flex;
-         flex-direction: column;
-         gap: 1.2vw;
-      
+  }
 
+  &__title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.65rem;
+    font-family: $font-Headline;
+    font-size: clamp(1.8rem, 3.2vw, 2.875rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
 
-         .controller-top{
-            width: 100%;
-            height: 5vh;
-            display: flex;
-            justify-content: space-between;
+    span + span {
+      color: $Split-Headline;
+    }
+  }
 
+  &__workspace {
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 2rem 0;
+  }
 
-            .File{
-            
-               display: block;
-               padding: .1vw .8vw;
-               border: .1vw solid #8e939e41;
-                font-family: $font-Specs-Formats;
-            color:$Primary-Headlines;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-size: .9vw;
-               background-color: $Cards-Hover-fill;
-            }
-            .back-to-dropbox{
-                font-family: $font-Navigation;
-                    color:$Primary-Headlines;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: .5vw;
-                     font-size: .8vw;  
-                     letter-spacing: .1vw;
-                     font-weight: 200;
-            }
-         }
-         .compression-headline{
-            display: flex;
-            justify-content: space-between;
+  &__panel {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    border: 1px solid $Border-Color;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
 
-            h3{
-                color:$Primary-Headlines;
-                font-family: $font-Navigation;
-                font-size: .85vw;
-                letter-spacing: .1vw;
-                font-weight: 200;
-            }
-            p{
-               font-family: $font-Specs-Formats;
-                color:$Primary-Headlines;
-                font-size: .95vw;
-                font-weight: 350;
-            }
-         }
-       }
+  &__file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
 
-   }
+  &__dropzone-wrap {
+    width: 100%;
+  }
+
+  &__dropzone {
+    min-height: 22rem;
+    padding: 2rem 1rem;
+    border: 1px dashed rgba(255, 255, 255, 0.42);
+    background: $Cards-Hover-fill;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+
+    &:hover,
+    &--dragging,
+    &:focus-within {
+      border-color: $Primary-CTA;
+    }
+  }
+
+  &__upload-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    display: grid;
+    place-items: center;
+    color: $Primary-CTA;
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &__dropzone-title {
+    font-family: $font-Headline;
+    font-size: clamp(1.1rem, 1.8vw, 1.375rem);
+    font-weight: 600;
+  }
+
+  &__dropzone-formats {
+    color: $Split-Headline;
+    font-family: $font-Specs-Formats;
+    font-size: 0.75rem;
+  }
+
+  &__select-files {
+    margin-top: 0.25rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: $font-Navigation;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  &__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  &__file-summary {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__file-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__file-count,
+  &__file-chip,
+  &__batch-summary {
+    color: #d4d4dd;
+    font-family: $font-Specs-Formats;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  &__file-count {
+    color: $Primary-Headlines;
+    margin-right: 0.25rem;
+  }
+
+  &__file-chip {
+    max-width: min(18rem, 100%);
+    overflow: hidden;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: $Cards-Hover-fill;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__change-files {
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #d4d4dd;
+    font-family: $font-Navigation;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+
+    &:hover {
+      color: $Primary-Headlines;
+    }
+  }
+
+  &__level-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    h2,
+    p {
+      margin: 0;
+    }
+
+    h2 {
+      color: $Split-Headline;
+      font-family: $font-Navigation;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+    }
+
+    p {
+      color: #d4d4dd;
+      font-family: $font-Specs-Formats;
+      font-size: 0.75rem;
+      text-align: right;
+    }
+  }
+
+  &__levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  &__level {
+    min-width: 0;
+    padding: 0.8rem 0.65rem;
+    border: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    background: transparent;
+    color: #a1a6b0;
+    font-family: $font-Navigation;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+
+    &:hover:not(&--selected) {
+      color: $Primary-Headlines;
+    }
+
+    &--selected {
+      background: $Primary-Headlines;
+      color: $background-color;
+    }
+
+    &:focus-visible,
+    &--selected:focus-visible {
+      outline: 2px solid $Primary-CTA;
+      outline-offset: -2px;
+    }
+  }
+
+  &__batch-summary {
+    padding-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__error {
+    margin: 0.5rem 0 0;
+    color: #ff8b76;
+    font-family: $font-Specs-Formats;
+    font-size: 0.75rem;
+  }
+
+  &__empty-levels {
+    margin: 0;
+    color: $Split-Headline;
+    font-family: $font-Specs-Formats;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .image-compression {
+    min-height: auto;
+    padding: 1.5rem 1rem 3rem;
+    gap: 1.5rem;
+
+    &__title {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    &__workspace {
+      padding: 1.25rem 0;
+    }
+
+    &__dropzone {
+      min-height: 18rem;
+    }
+
+    &__file-summary,
+    &__level-heading,
+    &__batch-summary {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    &__level-heading p {
+      text-align: left;
+    }
+  }
 }
