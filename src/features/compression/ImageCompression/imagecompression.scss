@@ -289,6 +289,61 @@
     font-variant-numeric: tabular-nums;
   }
 
+  &__actions {
+    padding-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__feedback {
+    min-width: 0;
+  }
+
+  &__success {
+    margin: 0.5rem 0 0;
+    color: #a7d7b3;
+    font-family: $font-Specs-Formats;
+    font-size: 0.75rem;
+  }
+
+  &__compress-button {
+    flex: 0 0 auto;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.25rem;
+    border: 1px solid $Primary-CTA;
+    background: $Primary-CTA;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    color: $background-color;
+    font-family: $font-Navigation;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+
+    &:hover:not(:disabled) {
+      border-color: #ff755c;
+      background: #ff755c;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $Primary-Headlines;
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+  }
+
   &__error {
     margin: 0.5rem 0 0;
     color: #ff8b76;
@@ -325,13 +380,18 @@
 
     &__file-summary,
     &__level-heading,
-    &__batch-summary {
+    &__batch-summary,
+    &__actions {
       align-items: flex-start;
       flex-direction: column;
     }
 
     &__level-heading p {
       text-align: left;
+    }
+
+    &__compress-button {
+      width: 100%;
     }
   }
 }

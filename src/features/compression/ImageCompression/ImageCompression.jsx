@@ -7,31 +7,37 @@ const compressionLevels = [
     value: "Low",
     label: "Low",
     description: "Minimal compression, maximum detail",
+    quality: 0.92,
   },
   {
     value: "Medium",
     label: "Medium",
     description: "Balanced size and clarity",
+    quality: 0.82,
   },
   {
     value: "High",
     label: "High",
     description: "Strong size reduction",
+    quality: 0.72,
   },
   {
     value: "VeryHigh",
     label: "Very High",
     description: "Aggressive optimization",
+    quality: 0.6,
   },
   {
     value: "Ultra",
     label: "Ultra",
     description: "Near-minimum file size",
+    quality: 0.45,
   },
   {
     value: "Psycho",
     label: "Psycho",
     description: "Maximum shrink",
+    quality: 0.3,
   },
 ];
 
@@ -73,10 +79,15 @@ const formatFileSize = (bytes) => {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 };
 
+
+
 const ImageCompression = () => {
   const [files, setFiles] = useState([]);
   const [selectedLevel, setSelectedLevel] = useState(compressionLevels[1].value);
   const [fileError, setFileError] = useState("");
+  const [compressionError, setCompressionError] = useState("");
+  const [downloadMessage, setDownloadMessage] = useState("");
+  const [isCompressing, setIsCompressing] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef(null);
 
@@ -85,12 +96,15 @@ const ImageCompression = () => {
     const imageFiles = selectedFiles.filter((file) =>
       file.type.startsWith("image/"),
     );
-
+    console.log(selectedFiles);
+console.log(imageFiles);
     setFileError(
       imageFiles.length === selectedFiles.length
         ? ""
         : "Only image files can be added.",
     );
+    setCompressionError("");
+    setDownloadMessage("");
 
     if (imageFiles.length > 0) {
       setFiles(imageFiles);
@@ -102,10 +116,14 @@ const ImageCompression = () => {
   const resetSelection = () => {
     setFiles([]);
     setFileError("");
+    setCompressionError("");
+    setDownloadMessage("");
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
   };
+
+ 
 
   const totalSize = files.reduce((total, file) => total + file.size, 0);
 
@@ -237,9 +255,34 @@ const ImageCompression = () => {
                   </p>
                 )}
               </div>
+              <div className="image-compression__actions">
+                <div className="image-compression__feedback" aria-live="polite">
+                  {compressionError && (
+                    <p className="image-compression__error" role="alert">
+                      {compressionError}
+                    </p>
+                  )}
+                  {downloadMessage && (
+                    <p className="image-compression__success">
+                      {downloadMessage}
+                    </p>
+                  )}
+                </div>
+                <button
+                  className="image-compression__compress-button"
+                  type="button"
+                 
+                 
+                >
+                  <span>
+                    COMPRESS AND DOWNLOAD 
+                  </span>
+                 <ArrowForwardIcon />
+                </button>
+              </div>
             </div>
           )}
-        </div>
+          </div>
       </section>
     </main>
   );
