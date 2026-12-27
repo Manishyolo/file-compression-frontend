@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router";
 import "./imagecompression.scss";
+import axios from "axios";
 
 const compressionLevels = [
   {
@@ -112,7 +113,28 @@ console.log(imageFiles);
       setFiles([]);
     }
   };
+  
+  const handleCompress = async()=>{
+     try {
+       const compressedResults = await Promise.all(
+        
+          files.map(async(file)=>{
+             const formdata = new FormData();
+              
+             formdata.append("CompressionLevel",selectedLevel);
+             formdata.append("file",file);
 
+             const response = await axios.post("http://localhost:3000/api/file/compress",formdata);
+
+                return response.data.file;
+          })
+         
+       )
+       console.log(compressedResults)
+     } catch (error) {
+      
+     }
+  }
   const resetSelection = () => {
     setFiles([]);
     setFileError("");
@@ -271,7 +293,7 @@ console.log(imageFiles);
                 <button
                   className="image-compression__compress-button"
                   type="button"
-                 
+                 onClick={handleCompress}
                  
                 >
                   <span>
