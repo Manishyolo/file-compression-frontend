@@ -116,6 +116,9 @@ console.log(imageFiles);
   
   const handleCompress = async()=>{
      try {
+         setIsCompressing(true)
+  
+
        const compressedResults = await Promise.all(
         
           files.map(async(file)=>{
@@ -125,16 +128,51 @@ console.log(imageFiles);
              formdata.append("file",file);
 
              const response = await axios.post("http://localhost:3000/api/file/compress",formdata);
-
-                return response.data.file;
+            
+             const compressedFiles = response.data.file;
+             console.log(compressedFiles)
           })
          
        )
        console.log(compressedResults)
      } catch (error) {
       
+     }finally{
+      setIsCompressing(false);
      }
   }
+  
+  
+const downloadFile = async (fileUrl, filename) => {
+  try {
+    // 1. Request image from ImageKit
+    const response = await axios.get(fileUrl, {
+      responseType: "blob",
+    });
+
+    // 2. Create temporary URL
+    const blobUrl = window.URL.createObjectURL(response.data);
+
+    // 3. Create anchor element
+    const link = document.createElement("a");
+
+    // 4. Set download URL and filename
+    link.href = blobUrl;
+    link.download = filename;
+
+    // 5. Trigger download
+    document.body.appendChild(link);
+    link.click();
+
+    // 6. Cleanup
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(blobUrl);
+
+  } catch (error) {
+    console.error("Download failed:", error);
+    setCompressionError("Unable to download image.");
+  }
+};
   const resetSelection = () => {
     setFiles([]);
     setFileError("");
