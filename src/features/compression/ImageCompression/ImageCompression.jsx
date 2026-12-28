@@ -80,11 +80,11 @@ const formatFileSize = (bytes) => {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 };
 
-
-
 const ImageCompression = () => {
   const [files, setFiles] = useState([]);
-  const [selectedLevel, setSelectedLevel] = useState(compressionLevels[1].value);
+  const [selectedLevel, setSelectedLevel] = useState(
+    compressionLevels[1].value,
+  );
   const [fileError, setFileError] = useState("");
   const [compressionError, setCompressionError] = useState("");
   const [downloadMessage, setDownloadMessage] = useState("");
@@ -98,7 +98,7 @@ const ImageCompression = () => {
       file.type.startsWith("image/"),
     );
     console.log(selectedFiles);
-console.log(imageFiles);
+    console.log(imageFiles);
     setFileError(
       imageFiles.length === selectedFiles.length
         ? ""
@@ -113,66 +113,67 @@ console.log(imageFiles);
       setFiles([]);
     }
   };
-  
-  const handleCompress = async()=>{
-     try {
-         setIsCompressing(true)
-  
 
-       const compressedResults = await Promise.all(
-        
-          files.map(async(file)=>{
-             const formdata = new FormData();
-              
-             formdata.append("CompressionLevel",selectedLevel);
-             formdata.append("file",file);
+  const handleCompress = async () => {
+    try {
+      setIsCompressing(true);
 
-             const response = await axios.post("http://localhost:3000/api/file/compress",formdata);
-            
-             const compressedFiles = response.data.file;
-             console.log(compressedFiles)
-          })
-         
-       )
-       console.log(compressedResults)
-     } catch (error) {
-      
-     }finally{
+      const compressedResults = await Promise.all(
+        files.map(async (file) => {
+          const formdata = new FormData();
+
+          formdata.append("CompressionLevel", selectedLevel);
+          formdata.append("file", file);
+
+          const response = await axios.post(
+            "http://localhost:3000/api/file/compress",
+            formdata,
+          );
+
+          return response.data.file;
+        }),
+      );
+      console.log(compressedResults);
+      compressedResults.map(async ({ filename, fileurl }) => {
+        console.log(filename, fileurl);
+        await downloadFile(fileurl, filename);
+      });
+    } catch (error) {
+      console.log(error);
+    } finally {
       setIsCompressing(false);
-     }
-  }
-  
-  
-const downloadFile = async (fileUrl, filename) => {
-  try {
-    // 1. Request image from ImageKit
-    const response = await axios.get(fileUrl, {
-      responseType: "blob",
-    });
+    }
+  };
 
-    // 2. Create temporary URL
-    const blobUrl = window.URL.createObjectURL(response.data);
+  const downloadFile = async (fileUrl, filename) => {
+    try {
+      // 1. Request image from ImageKit
+      const response = await axios.get(fileUrl, {
+        responseType: "blob",
+      });
 
-    // 3. Create anchor element
-    const link = document.createElement("a");
+      // 2. Create temporary URL
+      const blobUrl = window.URL.createObjectURL(response.data);
 
-    // 4. Set download URL and filename
-    link.href = blobUrl;
-    link.download = filename;
+      // 3. Create anchor element
+      const link = document.createElement("a");
 
-    // 5. Trigger download
-    document.body.appendChild(link);
-    link.click();
+      // 4. Set download URL and filename
+      link.href = blobUrl;
+      link.download = filename;
 
-    // 6. Cleanup
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(blobUrl);
+      // 5. Trigger download
+      document.body.appendChild(link);
+      link.click();
 
-  } catch (error) {
-    console.error("Download failed:", error);
-    setCompressionError("Unable to download image.");
-  }
-};
+      // 6. Cleanup
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      console.error("Download failed:", error);
+      setCompressionError("Unable to download image.");
+    }
+  };
   const resetSelection = () => {
     setFiles([]);
     setFileError("");
@@ -182,8 +183,6 @@ const downloadFile = async (fileUrl, filename) => {
       fileInputRef.current.value = "";
     }
   };
-
- 
 
   const totalSize = files.reduce((total, file) => total + file.size, 0);
 
@@ -199,7 +198,10 @@ const downloadFile = async (fileUrl, filename) => {
         <span>Drop files, pick a level, download.</span>
       </h1>
 
-      <section className="image-compression__workspace" aria-label="Image compression">
+      <section
+        className="image-compression__workspace"
+        aria-label="Image compression"
+      >
         <div className="image-compression__panel">
           {files.length === 0 ? (
             <div className="image-compression__dropzone-wrap">
@@ -228,7 +230,10 @@ const downloadFile = async (fileUrl, filename) => {
                   addFiles(event.dataTransfer.files);
                 }}
               >
-                <span className="image-compression__upload-icon" aria-hidden="true">
+                <span
+                  className="image-compression__upload-icon"
+                  aria-hidden="true"
+                >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <path d="M5 3h9l5 5v13H5z" />
                     <path d="M14 3v5h5m-7 10v-7m-3 3 3-3 3 3" />
@@ -253,12 +258,19 @@ const downloadFile = async (fileUrl, filename) => {
           ) : (
             <div className="image-compression__controls">
               <div className="image-compression__file-summary">
-                <div className="image-compression__file-list" aria-live="polite">
+                <div
+                  className="image-compression__file-list"
+                  aria-live="polite"
+                >
                   <span className="image-compression__file-count">
-                    {files.length} {files.length === 1 ? "image" : "images"} selected
+                    {files.length} {files.length === 1 ? "image" : "images"}{" "}
+                    selected
                   </span>
                   {files.map((file, index) => (
-                    <span className="image-compression__file-chip" key={`${file.name}-${index}`}>
+                    <span
+                      className="image-compression__file-chip"
+                      key={`${file.name}-${index}`}
+                    >
                       {file.name}
                     </span>
                   ))}
@@ -331,18 +343,17 @@ const downloadFile = async (fileUrl, filename) => {
                 <button
                   className="image-compression__compress-button"
                   type="button"
-                 onClick={handleCompress}
+                  onClick={handleCompress}
+                >{
+                  isCompressing ? (<span>COMPRESSING IN PROGRESS</span>) : ( <span>COMPRESS AND DOWNLOAD</span>)
+                }
                  
-                >
-                  <span>
-                    COMPRESS AND DOWNLOAD 
-                  </span>
-                 <ArrowForwardIcon />
+                  <ArrowForwardIcon />
                 </button>
               </div>
             </div>
           )}
-          </div>
+        </div>
       </section>
     </main>
   );
