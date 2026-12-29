@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import "./imagecompression.scss";
 import axios from "axios";
@@ -85,13 +85,36 @@ const ImageCompression = () => {
   const [selectedLevel, setSelectedLevel] = useState(
     compressionLevels[1].value,
   );
+  const [compressionLevels,setcompressionLevels] = useState([]);
   const [fileError, setFileError] = useState("");
   const [compressionError, setCompressionError] = useState("");
   const [downloadMessage, setDownloadMessage] = useState("");
   const [isCompressing, setIsCompressing] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef(null);
+   
+  useEffect(()=>{
+     fetchPresetsOptions();
+  },[])
 
+  const fetchPresetsOptions = async()=>{
+    const {data} = await axios.get("http://localhost:3000/api/file/compress/presets/image");
+    const {imagePresets} = data;
+    const Levels = Object.entries(imagePresets).map(([key,value])=>{
+              return { 
+                 label:key,
+                 description:value.description,
+              }
+    })
+
+    setcompressionLevels(Levels);
+    console.log(Object.entries(imagePresets).map(([key,value])=>{
+              return { 
+                 label:key,
+                 description:value.description,
+              }
+    }))
+  }
   const addFiles = (fileList) => {
     const selectedFiles = Array.from(fileList ?? []);
     const imageFiles = selectedFiles.filter((file) =>
