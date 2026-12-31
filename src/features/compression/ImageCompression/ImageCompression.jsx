@@ -3,44 +3,7 @@ import { Link } from "react-router";
 import "./imagecompression.scss";
 import axios from "axios";
 
-const compressionLevels = [
-  {
-    value: "Low",
-    label: "Low",
-    description: "Minimal compression, maximum detail",
-    quality: 0.92,
-  },
-  {
-    value: "Medium",
-    label: "Medium",
-    description: "Balanced size and clarity",
-    quality: 0.82,
-  },
-  {
-    value: "High",
-    label: "High",
-    description: "Strong size reduction",
-    quality: 0.72,
-  },
-  {
-    value: "VeryHigh",
-    label: "Very High",
-    description: "Aggressive optimization",
-    quality: 0.6,
-  },
-  {
-    value: "Ultra",
-    label: "Ultra",
-    description: "Near-minimum file size",
-    quality: 0.45,
-  },
-  {
-    value: "Psycho",
-    label: "Psycho",
-    description: "Maximum shrink",
-    quality: 0.3,
-  },
-];
+
 
 const ArrowBackwardIcon = () => (
   <svg
@@ -83,7 +46,7 @@ const formatFileSize = (bytes) => {
 const ImageCompression = () => {
   const [files, setFiles] = useState([]);
   const [selectedLevel, setSelectedLevel] = useState(
-    compressionLevels[1].value,
+   
   );
   const [compressionLevels,setcompressionLevels] = useState([]);
   const [fileError, setFileError] = useState("");
@@ -103,6 +66,7 @@ const ImageCompression = () => {
     const Levels = Object.entries(imagePresets).map(([key,value])=>{
               return { 
                  label:key,
+                 value:key,
                  description:value.description,
               }
     })
